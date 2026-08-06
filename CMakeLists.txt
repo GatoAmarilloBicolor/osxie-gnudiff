@@ -7,7 +7,7 @@ if(COMMAND cmake_policy)
 	cmake_policy(SET CMP0005 NEW)
 endif(COMMAND cmake_policy)
 
-include(darling_exe)
+include(osxie_exe)
 add_definitions(-DHAVE_CONFIG_H)
 
 # Hide warnings
@@ -49,7 +49,7 @@ set(diffutils_sources
 	diffutils/lib/xstrtoumax.c
 	diffutils/src/version.c
 )
-add_darling_object_library(diffutils ${diffutils_sources})
+add_osxie_object_library(diffutils ${diffutils_sources})
 
 set(diff_sources
     diffutils/src/analyze.c
@@ -64,13 +64,13 @@ set(diff_sources
     diffutils/src/util.c
 )
 
-add_darling_executable(cmp $<TARGET_OBJECTS:diffutils> diffutils/src/cmp.c)
-add_darling_executable(diff $<TARGET_OBJECTS:diffutils> ${diff_sources})
-add_darling_executable(diff3 $<TARGET_OBJECTS:diffutils> diffutils/src/diff3.c)
-add_darling_executable(sdiff $<TARGET_OBJECTS:diffutils> diffutils/src/sdiff.c)
+add_osxie_executable(cmp $<TARGET_OBJECTS:diffutils> diffutils/src/cmp.c)
+add_osxie_executable(diff $<TARGET_OBJECTS:diffutils> ${diff_sources})
+add_osxie_executable(diff3 $<TARGET_OBJECTS:diffutils> diffutils/src/diff3.c)
+add_osxie_executable(sdiff $<TARGET_OBJECTS:diffutils> diffutils/src/sdiff.c)
 
 install(TARGETS diff cmp diff3 sdiff
-	DESTINATION libexec/darling/usr/bin)
+	DESTINATION libexec/osxie/usr/bin)
 
 set(man1
 	diffutils/man/cmp.1
@@ -79,4 +79,4 @@ set(man1
 	diffutils/man/sdiff.1
 )
 
-install(FILES ${man1} DESTINATION libexec/darling/usr/share/man/man1)
+install(FILES ${man1} DESTINATION libexec/osxie/usr/share/man/man1)
